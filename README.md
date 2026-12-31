@@ -2,7 +2,13 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+First, set up an AI API key (free):
+
+1. Create a key at [Groq](https://console.groq.com/keys).
+2. Copy `.env.example` to `.env.local` and paste the key after `GROQ_API_KEY=`.
+3. Optionally add a free [Google AI Studio](https://aistudio.google.com/apikey) key as `GEMINI_API_KEY`. It is used when Groq fails or reaches its limit.
+
+Then install the dependencies with `npm install` and run the development server:
 
 ```bash
 npm run dev

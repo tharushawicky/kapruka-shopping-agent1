@@ -228,7 +228,7 @@ export default function AddressForm({ onSubmit, initialData, isSubmitted = false
         {!isSubmitted && (
           <button
             type="submit"
-            className="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 transition-all duration-300 shadow-md shadow-indigo-600/20 active:scale-98 cursor-pointer mt-2.5 btn-animated group"
+            className="w-full bg-brand-yellow hover:bg-brand-yellow-dark text-brand text-sm font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 transition-all duration-300 shadow-md shadow-brand/20 active:scale-98 cursor-pointer mt-2.5 btn-animated group"
           >
             Calculate Delivery & Quote <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
           </button>

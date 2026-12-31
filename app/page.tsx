@@ -22,7 +22,7 @@ export default function Home() {
   const [input, setInput] = useState<string>("");
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   // Sync theme selection to document element class list
   useEffect(() => {
@@ -31,13 +31,18 @@ export default function Home() {
     } else {
       document.documentElement.classList.remove("light-theme");
     }
-    localStorage.setItem("kapruka_theme", theme);
   }, [theme]);
+
+  const toggleTheme = () => {
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    localStorage.setItem("kapruka_ui_theme", next);
+  };
 
   // 1. Initial Load from LocalStorage
   useEffect(() => {
     // Load theme preference
-    const savedTheme = localStorage.getItem("kapruka_theme") as "dark" | "light";
+    const savedTheme = localStorage.getItem("kapruka_ui_theme") as "dark" | "light";
     if (savedTheme) {
       setTheme(savedTheme);
     }
@@ -114,13 +119,12 @@ export default function Home() {
 
       // Check if session already exists
       const existingIdx = allSessionsData.findIndex((s) => s.id === sessionId);
-      const sessionTitle =
-        currentMessages.find((m) => m.role === "user")?.content.substring(0, 30) + "..." ||
-        "New Conversation";
+      const firstUserText = currentMessages.find((m) => m.role === "user")?.content;
+      const sessionTitle = firstUserText ? firstUserText.substring(0, 30) + "..." : "New Conversation";
 
       const updatedSessionData: SessionData = {
         id: sessionId,
-        title: sessionTitle === "..." ? "New Conversation" : sessionTitle,
+        title: sessionTitle,
         timestamp: new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }),
         messages: currentMessages,
         cart: currentCart,
@@ -231,7 +235,8 @@ export default function Home() {
       });
 
       if (!response.ok) {
-        throw new Error("Failed to communicate with shopping agent API");
+        const errorData = await response.json().catch(() => null);
+        throw new Error(errorData?.error || "Failed to communicate with shopping agent API");
       }
 
       const responseData = await response.json();
@@ -258,7 +263,7 @@ export default function Home() {
       const errorMessage: Message = {
         id: `msg_${Date.now()}_error`,
         role: "assistant",
-        content: `Sorry, I encountered an error checking our store catalog. Make sure the OpenAI API key is configured correctly.\n\nDetails: ${error.message || "Network Error"}`,
+        content: `Sorry, something went wrong while handling your request.\n\nDetails: ${error.message || "Network Error"}`,
       };
       const finalMessages = [...newMessages, errorMessage];
       setMessages(finalMessages);
@@ -383,7 +388,10 @@ ${addressData.instructions ? `- **Instructions:** ${addressData.instructions}` :
           body: JSON.stringify(reqPayload),
         });
 
-        if (!response.ok) throw new Error("Failed to calculate quote");
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => null);
+          throw new Error(errorData?.error || "Failed to calculate quote");
+        }
 
         const responseData = await response.json();
 
@@ -406,7 +414,7 @@ ${addressData.instructions ? `- **Instructions:** ${addressData.instructions}` :
         const errorMessage: Message = {
           id: `msg_${Date.now()}_error`,
           role: "assistant",
-          content: `Sorry, I failed to fetch a delivery quote for ${addressData.city}. Please check the city name and try again.`,
+          content: `Sorry, I failed to fetch a delivery quote for ${addressData.city}.\n\nDetails: ${error.message || "Network Error"}`,
         };
         const finalMessages = [...nextMessages, errorMessage];
         setMessages(finalMessages);
@@ -431,7 +439,7 @@ ${addressData.instructions ? `- **Instructions:** ${addressData.instructions}` :
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
         theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
+        onToggleTheme={toggleTheme}
       />
 
       {/* Main chat window */}
@@ -448,7 +456,7 @@ ${addressData.instructions ? `- **Instructions:** ${addressData.instructions}` :
         onUpdateProductQuantity={handleUpdateProductQuantity}
         onSubmitAddress={handleSubmitAddress}
         theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
+        onToggleTheme={toggleTheme}
       />
     </div>
   );

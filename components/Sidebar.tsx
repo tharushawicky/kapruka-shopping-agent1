@@ -65,10 +65,10 @@ export default function Sidebar({
         {/* Top Header & Session List */}
         <div className="flex flex-col flex-1 overflow-hidden">
           {/* Header */}
-          <div className="p-4 flex items-center justify-between border-b border-border">
+          <div className="h-14 flex-shrink-0 px-4 bg-brand flex items-center justify-between border-b border-white/10">
             <div className="flex items-center gap-2">
-              <ShoppingCart className="w-5 h-5 text-indigo-400" />
-              <span className="font-bold text-sm tracking-wide text-foreground">KAPRUKA AGENT</span>
+              <ShoppingCart className="w-5 h-5 text-brand-yellow" />
+              <span className="font-bold text-sm tracking-wide text-white">KAPRUKA AGENT</span>
             </div>
             
             <div className="flex items-center gap-1">
@@ -76,20 +76,20 @@ export default function Sidebar({
               {onToggleTheme && (
                 <button
                   onClick={onToggleTheme}
-                  className="p-1.5 rounded-xl hover:bg-secondary text-muted-foreground hover:text-foreground transition-all duration-300 active:scale-90 cursor-pointer"
+                  className="p-1.5 rounded-xl hover:bg-white/10 text-white/80 hover:text-white transition-all duration-300 active:scale-90 cursor-pointer"
                   title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
                 >
                   {theme === "dark" ? (
-                    <Sun className="w-4 h-4 text-amber-400 transition-transform duration-300 hover:rotate-45" />
+                    <Sun className="w-4 h-4 text-brand-yellow transition-transform duration-300 hover:rotate-45" />
                   ) : (
-                    <Moon className="w-4 h-4 text-indigo-600 transition-transform duration-300 hover:-rotate-12" />
+                    <Moon className="w-4 h-4 text-white transition-transform duration-300 hover:-rotate-12" />
                   )}
                 </button>
               )}
 
               <button
                 onClick={onClose}
-                className="lg:hidden p-1.5 rounded-xl hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
+                className="lg:hidden p-1.5 rounded-xl hover:bg-white/10 text-white/80 hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -207,7 +207,7 @@ export default function Sidebar({
                   onProceedToDelivery();
                   onClose();
                 }}
-                className="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1 transition-all duration-300 shadow-md shadow-indigo-600/20 cursor-pointer h-10 mt-1 btn-animated group"
+                className="w-full bg-brand-yellow hover:bg-brand-yellow-dark text-brand text-sm font-semibold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1 transition-all duration-300 shadow-md shadow-brand/20 cursor-pointer h-10 mt-1 btn-animated group"
               >
                 Checkout Details <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
               </button>
