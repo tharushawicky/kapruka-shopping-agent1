@@ -64,17 +64,17 @@ export default function ChatWindow({
   return (
     <div className="flex-1 flex flex-col h-screen overflow-hidden bg-background relative">
       {/* Top Header */}
-      <header className="glass-panel border-b border-border h-14 flex items-center justify-between px-4 z-10 flex-shrink-0">
+      <header className="bg-brand border-b border-white/10 h-14 flex items-center justify-between px-4 z-10 flex-shrink-0">
         <div className="flex items-center gap-3">
           <button
             onClick={onOpenSidebar}
-            className="lg:hidden p-2 rounded-xl hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
+            className="lg:hidden p-2 rounded-xl hover:bg-white/10 text-white/80 hover:text-white transition-colors"
           >
             <Menu className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-indigo-400" />
-            <h1 className="text-sm font-semibold text-foreground uppercase tracking-wider">
+            <Sparkles className="w-4 h-4 text-brand-yellow" />
+            <h1 className="text-sm font-semibold text-white uppercase tracking-wider">
               Shopping Concierge
             </h1>
           </div>
@@ -85,20 +85,20 @@ export default function ChatWindow({
           {onToggleTheme && (
             <button
               onClick={onToggleTheme}
-              className="p-2 rounded-xl hover:bg-secondary text-muted-foreground hover:text-foreground transition-all duration-300 active:scale-90 cursor-pointer"
+              className="p-2 rounded-xl hover:bg-white/10 text-white/80 hover:text-white transition-all duration-300 active:scale-90 cursor-pointer"
               title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
               {theme === "dark" ? (
-                <Sun className="w-4.5 h-4.5 text-amber-400 transition-transform duration-300 hover:rotate-45" />
+                <Sun className="w-4.5 h-4.5 text-brand-yellow transition-transform duration-300 hover:rotate-45" />
               ) : (
-                <Moon className="w-4.5 h-4.5 text-indigo-600 transition-transform duration-300 hover:-rotate-12" />
+                <Moon className="w-4.5 h-4.5 text-white transition-transform duration-300 hover:-rotate-12" />
               )}
             </button>
           )}
 
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[10px] text-muted-foreground font-semibold tracking-wider uppercase">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-[10px] text-white/80 font-semibold tracking-wider uppercase">
               Kapruka MCP Online
             </span>
           </div>
@@ -110,7 +110,7 @@ export default function ChatWindow({
         {messages.length === 0 ? (
           /* Empty Chat Splash screen */
           <div className="h-full flex flex-col items-center justify-center max-w-xl mx-auto text-center gap-6">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shadow-lg shadow-indigo-500/5">
+            <div className="w-12 h-12 rounded-2xl bg-brand border border-brand flex items-center justify-center text-brand-yellow shadow-lg shadow-brand/20">
               <Sparkles className="w-6 h-6 animate-pulse" />
             </div>
             <div>
@@ -186,7 +186,7 @@ export default function ChatWindow({
               disabled={isTyping || !input.trim()}
               className={`p-2.5 rounded-xl transition-all duration-300 flex items-center justify-center h-10 w-10 flex-shrink-0 cursor-pointer btn-animated ${
                 input.trim() && !isTyping
-                  ? "bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 active:scale-95"
+                  ? "bg-brand-yellow hover:bg-brand-yellow-dark text-brand shadow-md shadow-brand/20 active:scale-95"
                   : "bg-secondary text-muted-foreground cursor-not-allowed"
               }`}
             >

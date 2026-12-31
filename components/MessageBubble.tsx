@@ -34,6 +34,9 @@ const parseMarkdown = (text: string) => {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
  
+  // Headings (### text) are shown as bold lines
+  html = html.replace(/^#{1,6}\s+(.*)$/gm, (_, title) => `**${title.replace(/\*\*/g, "")}**`);
+
   // Bold (**text**)
   html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
  
@@ -169,7 +172,7 @@ export default function MessageBubble({
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Delivery Fee:</span>
                 <span className="font-bold text-emerald-500">
-                  {message.quoteData.currency} {message.quoteData.rate?.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                  {message.quoteData.currency} {(message.quoteData.delivery_fee ?? message.quoteData.rate)?.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </span>
               </div>
               {message.quoteData.checked_date && (
@@ -189,7 +192,7 @@ export default function MessageBubble({
  
         {/* 4. Payment Link / Checkout details */}
         {message.type === "payment_link" && message.checkoutData && (
-          <div className="w-full max-w-sm mt-2 glass-panel border border-indigo-500/20 bg-indigo-505/5 dark:bg-indigo-950/10 rounded-2xl p-5 animate-fade-in-up">
+          <div className="w-full max-w-sm mt-2 glass-panel border border-indigo-500/20 bg-indigo-500/5 dark:bg-indigo-950/10 rounded-2xl p-5 animate-fade-in-up">
             <div className="flex items-center gap-2 mb-4 pb-2.5 border-b border-border">
               <CreditCard className="w-5 h-5 text-indigo-500" />
               <h4 className="font-semibold text-foreground text-sm">Guest Checkout Ready</h4>
@@ -239,7 +242,7 @@ export default function MessageBubble({
                   href={message.checkoutData.checkout_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 transition-all duration-300 shadow-md shadow-indigo-600/20 active:scale-98 cursor-pointer mt-4 btn-animated group"
+                  className="w-full bg-brand-yellow hover:bg-brand-yellow-dark text-brand text-sm font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 transition-all duration-300 shadow-md shadow-brand/20 active:scale-98 cursor-pointer mt-4 btn-animated group"
                 >
                   Proceed to Secure Payment <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
                 </a>
@@ -251,7 +254,7 @@ export default function MessageBubble({
  
       {/* User Avatar */}
       {isUser && (
-        <div className="flex-shrink-0 w-8.5 h-8.5 rounded-full bg-indigo-950 flex items-center justify-center text-indigo-400 border border-indigo-500/20 shadow-md">
+        <div className="flex-shrink-0 w-8.5 h-8.5 rounded-full bg-indigo-950 flex items-center justify-center text-brand-yellow border border-indigo-500/20 shadow-md">
           <User className="w-4.5 h-4.5" />
         </div>
       )}

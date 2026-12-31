@@ -1,74 +1,99 @@
 @import "tailwindcss";
 
+/* Kapruka brand: purple #402970 / #573b91, yellow #fae555 */
 :root {
   /* Default: Dark Theme */
-  --background: #09090b; /* zinc-950 */
-  --foreground: #f4f4f5; /* zinc-100 */
-  --card: #121215; /* zinc-900/90 */
-  --card-foreground: #f4f4f5;
-  --popover: #09090b;
-  --popover-foreground: #f4f4f5;
-  --primary: #6366f1; /* indigo-500 */
+  --background: #130c22;
+  --foreground: #f5f2fb;
+  --card: #1c1330;
+  --card-foreground: #f5f2fb;
+  --popover: #130c22;
+  --popover-foreground: #f5f2fb;
+  --primary: #573b91;
   --primary-foreground: #ffffff;
-  --secondary: #18181b; /* zinc-900 */
-  --secondary-foreground: #f4f4f5;
-  --muted: #27272a; /* zinc-800 */
-  --muted-foreground: #a1a1aa; /* zinc-400 */
-  --accent: #8b5cf6; /* violet-500 */
-  --accent-foreground: #ffffff;
+  --secondary: #21173a;
+  --secondary-foreground: #f5f2fb;
+  --muted: #33264f;
+  --muted-foreground: #b3a8c9;
+  --accent: #fae555;
+  --accent-foreground: #402970;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.06);
-  --input: rgba(255, 255, 255, 0.08);
-  --ring: #6366f1;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #8a6ad2;
+
+  /* Purple shades, lighter here so text stays readable on dark */
+  --brand-400: #c3b0f0;
+  --brand-500: #8a6ad2;
+  --brand-600: #573b91;
+  --brand-650: #6a4bab;
+  --brand-700: #4a3180;
 
   /* Glassmorphism custom variables */
-  --glass-bg: rgba(12, 12, 16, 0.75);
-  --glass-card-bg: rgba(20, 20, 25, 0.65);
-  --glass-card-hover-bg: rgba(28, 28, 35, 0.85);
-  --input-bg: rgba(9, 9, 11, 0.5);
-  --border-color: rgba(255, 255, 255, 0.08);
-  
-  --scrollbar-thumb: #27272a;
-  --scrollbar-thumb-hover: #3f3f46;
+  --glass-bg: rgba(24, 16, 42, 0.85);
+  --glass-card-bg: rgba(33, 23, 58, 0.7);
+  --glass-card-hover-bg: rgba(43, 31, 73, 0.9);
+  --input-bg: rgba(19, 12, 34, 0.6);
+  --border-color: rgba(255, 255, 255, 0.1);
+
+  --scrollbar-thumb: #3d2f5e;
+  --scrollbar-thumb-hover: #573b91;
 }
 
 html.light-theme,
 :root.light-theme,
 .light-theme {
   /* Light Theme Override */
-  --background: #f8fafc; /* slate-50 */
-  --foreground: #0f172a; /* slate-900 */
+  --background: #f7f5fb;
+  --foreground: #251a3d;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #251a3d;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #4f46e5; /* indigo-600 */
+  --popover-foreground: #251a3d;
+  --primary: #402970;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9; /* slate-100 */
-  --secondary-foreground: #0f172a;
-  --muted: #e2e8f0; /* slate-200 */
-  --muted-foreground: #64748b; /* slate-500 */
-  --accent: #7c3aed; /* violet-600 */
-  --accent-foreground: #ffffff;
+  --secondary: #f0eefa;
+  --secondary-foreground: #251a3d;
+  --muted: #e2dcef;
+  --muted-foreground: #665c7a;
+  --accent: #fae555;
+  --accent-foreground: #402970;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: rgba(15, 23, 42, 0.08);
-  --input: rgba(15, 23, 42, 0.08);
-  --ring: #4f46e5;
+  --border: rgba(64, 41, 112, 0.14);
+  --input: rgba(64, 41, 112, 0.14);
+  --ring: #573b91;
+
+  --brand-400: #6b4fae;
+  --brand-500: #573b91;
+  --brand-600: #402970;
+  --brand-650: #4b3181;
+  --brand-700: #331f5c;
 
   /* Glassmorphism custom variables */
-  --glass-bg: rgba(255, 255, 255, 0.82);
-  --glass-card-bg: rgba(241, 245, 249, 0.75);
-  --glass-card-hover-bg: rgba(255, 255, 255, 0.95);
-  --input-bg: rgba(255, 255, 255, 0.9);
-  --border-color: rgba(15, 23, 42, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-card-bg: rgba(255, 255, 255, 0.9);
+  --glass-card-hover-bg: #ffffff;
+  --input-bg: #ffffff;
+  --border-color: rgba(64, 41, 112, 0.14);
 
-  --scrollbar-thumb: #cbd5e1;
-  --scrollbar-thumb-hover: #94a3b8;
+  --scrollbar-thumb: #cfc5e3;
+  --scrollbar-thumb-hover: #a897cc;
 }
 
 @theme {
+  /* The components' indigo classes are mapped to Kapruka purple */
+  --color-indigo-400: var(--brand-400);
+  --color-indigo-500: var(--brand-500);
+  --color-indigo-600: var(--brand-600);
+  --color-indigo-650: var(--brand-650);
+  --color-indigo-700: var(--brand-700);
+  --color-indigo-950: #2b1a50;
+  --color-brand: #402970;
+  --color-brand-yellow: #fae555;
+  --color-brand-yellow-dark: #f3d92b;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -148,8 +173,8 @@ body {
 
 .glass-card:hover {
   background: var(--glass-card-hover-bg);
-  border-color: rgba(99, 102, 241, 0.35);
-  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.18);
+  border-color: rgba(107, 79, 174, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(107, 79, 174, 0.18);
   transform: translateY(-3px);
 }
 
@@ -161,8 +186,8 @@ body {
 }
 
 .glass-input:focus {
-  border-color: rgba(99, 102, 241, 0.6);
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+  border-color: rgba(107, 79, 174, 0.6);
+  box-shadow: 0 0 0 2px rgba(107, 79, 174, 0.2);
   outline: none;
 }
 
@@ -220,7 +245,7 @@ body {
   content: '';
   position: absolute;
   inset: -1px;
-  background: linear-gradient(90deg, #6366f1, #a855f7, #6366f1);
+  background: linear-gradient(90deg, #573b91, #fae555, #573b91);
   border-radius: inherit;
   z-index: -1;
   opacity: 0;
@@ -240,7 +265,7 @@ body {
 
 .btn-animated:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 4px 12px rgba(107, 79, 174, 0.25);
 }
 
 .btn-animated:active {
